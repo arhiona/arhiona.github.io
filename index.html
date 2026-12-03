@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARHIONA — Архитектура и премиальное домостроение</title>
+    <style>
+        /* Базовый сброс для всех браузеров */
+        * {
+            margin: 0;
+            padding: 0;
+            -webkit-box-sizing: border-box;
+            -moz-box-sizing: border-box;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            min-height: 100%;
+            background-color: #141413;
+            color: #F4F2EE;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Резиновый главный экран на табличной сетке (работает везде, даже в IE8+) */
+        .wrapper {
+            display: table;
+            width: 100%;
+            height: 100%;
+            min-height: 100vh;
+            background-color: #141413;
+            /* ФОНОВАЯ КАРТИНКА */
+            background-image: linear-gradient(to bottom, rgba(15, 15, 14, 0.5), rgba(15, 15, 14, 0.8)), url('bg.jpg');
+            background-position: center center;
+            background-repeat: no-repeat;
+            -webkit-background-size: cover;
+            -moz-background-size: cover;
+            background-size: cover;
+        }
+
+        .row {
+            display: table-row;
+        }
+
+        .cell-top, .cell-middle, .cell-bottom {
+            display: table-cell;
+            padding-left: 6%;
+            padding-right: 6%;
+        }
+
+        .cell-top {
+            vertical-align: top;
+            padding-top: 36px;
+        }
+
+        .cell-middle {
+            vertical-align: middle;
+            padding-top: 40px;
+            padding-bottom: 40px;
+        }
+
+        .cell-bottom {
+            vertical-align: bottom;
+            padding-bottom: 32px;
+        }
+
+        /* Шапка */
+        .header-inner {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .logo {
+            float: left;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 26px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: #F4F2EE;
+        }
+
+        .phone {
+            float: right;
+            font-size: 14px;
+            letter-spacing: 1px;
+            color: #D5D0C5;
+            text-decoration: none;
+            border-bottom: 1px solid #6E6B63;
+            padding-bottom: 3px;
+            margin-top: 5px;
+        }
+
+        .phone:hover {
+            color: #FFFFFF;
+            border-bottom-color: #FFFFFF;
+        }
+
+        /* Центральный блок */
+        .content {
+            max-width: 720px;
+            width: 100%;
+        }
+
+        .tag {
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #C2B9A7;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 48px;
+            font-weight: normal;
+            line-height: 1.15;
+            margin-bottom: 24px;
+            color: #F4F2EE;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.65;
+            color: #DCD8D0;
+            max-width: 540px;
+            margin-bottom: 36px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 36px;
+            border: 1px solid #B5B0A6;
+            color: #F4F2EE;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background-color: transparent;
+            -webkit-transition: all 0.25s ease;
+            transition: all 0.25s ease;
+        }
+
+        .btn:hover {
+            background-color: #F4F2EE;
+            color: #141413;
+            border-color: #F4F2EE;
+        }
+
+        /* Подвал */
+        .footer-inner {
+            width: 100%;
+            overflow: hidden;
+            font-size: 12px;
+            color: #9E9A90;
+            letter-spacing: 1px;
+        }
+
+        .footer-left {
+            float: left;
+        }
+
+        .footer-right {
+            float: right;
+        }
+
+        /* Адаптив под планшеты и телефоны */
+        @media screen and (max-width: 768px) {
+            h1 {
+                font-size: 34px;
+            }
+            .logo {
+                font-size: 22px;
+                letter-spacing: 4px;
+            }
+        }
+
+        @media screen and (max-width: 540px) {
+            .cell-top, .cell-middle, .cell-bottom {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+            .logo, .phone, .footer-left, .footer-right {
+                float: none;
+                display: block;
+            }
+            .phone {
+                margin-top: 12px;
+                display: inline-block;
+            }
+            .footer-right {
+                margin-top: 6px;
+            }
+            h1 {
+                font-size: 28px;
+            }
+            p {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <div class="row">
+            <div class="cell-top">
+                <div class="header-inner">
+                    <div class="logo">ARHIONA</div>
+                    <a href="tel:+79990000000" class="phone">+7 (999) 000-00-00</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="cell-middle">
+                <div class="content">
+                    <div class="tag">Architecture &amp; Biophilic Design</div>
+                    <h1>Частная архитектура из дерева, стекла и металла</h1>
+                    <p>Проектируем и строим загородные резиденции и малые архитектурные формы с уникальной геометрией. Синтез природных материалов и инженерной точности.</p>
+                    <a href="https://t.me" target="_blank" class="btn">Обсудить проект</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="cell-bottom">
+                <div class="footer-inner">
+                    <div class="footer-left">ARHIONA • Стекло. Дерево. Алюминий.</div>
+                    <div class="footer-right">Портфолио в стадии обновления</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
