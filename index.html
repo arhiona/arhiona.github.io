@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Нестандартная мебель, МАФ и авторский надзор — СПб</title>
+  <style>
+    /* ЛОКАЛЬНОЕ ПОДКЛЮЧЕНИЕ ЧЕРТЕЖНОГО ШРИФТА GOST (БЕЗ ВНЕШНИХ ССЫЛОК) */
+    @font-face {
+      font-family: "GOST Local";
+      src: local("GOST type A"), local("GOST Common"), local("GOST Type B"), url("gost.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    /* СБРОС И БАЗА В ОТНОСИТЕЛЬНЫХ ЕДИНИЦАХ */
+    * {
+      -webkit-box-sizing: border-box;
+      -moz-box-sizing: border-box;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #161513;
+      /* Фоновая картинка bg.jpg с мягким затемнением для читаемости */
+      background-image: -webkit-linear-gradient(top, rgba(22, 21, 19, 0.88), rgba(22, 21, 19, 0.96)), url("bg.jpg");
+      background-image: linear-gradient(to bottom, rgba(22, 21, 19, 0.88), rgba(22, 21, 19, 0.96)), url("bg.jpg");
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
+      color: #e7e5e4;
+      font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 100%;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: #d6a468;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ЧЕСТНЫЙ РЕЗИНОВЫЙ КОНТЕЙНЕР НА ВСЮ ШИРИНУ */
+    .wrapper {
+      width: 92%;
+      margin: 0 auto;
+      padding: 2.5em 0 4em 0;
+    }
+
+    /* ВЕРХНЯЯ ЧЕРТЕЖНАЯ ПАНЕЛЬ (ШРИФТ GOST) */
+    .topbar {
+      border-bottom: 1px solid #302d29;
+      padding-bottom: 1em;
+      margin-bottom: 3em;
+      overflow: hidden;
+      font-family: "GOST Local", Consolas, "Lucida Console", "Courier New", monospace;
+      font-size: 0.95em;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a8a29e;
+    }
+
+    .topbar-left {
+      float: left;
+    }
+
+    .topbar-right {
+      float: right;
+      color: #d6a468;
+    }
+
+    /* ГЛАВНЫЙ ЭКРАН */
+    .hero-card {
+      background-color: rgba(31, 29, 26, 0.92);
+      border: 1px solid #35312c;
+      border-left: 4px solid #d6a468;
+      border-radius: 0.35em;
+      padding: 3em 3.2em;
+      margin-bottom: 3.8em;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    h1 {
+      font-family: "Trebuchet MS", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 2.15em;
+      line-height: 1.28;
+      font-weight: normal;
+      letter-spacing: 0.01em;
+      color: #fafaf9;
+      margin: 0 0 0.7em 0;
+      width: 88%;
+    }
+
+    .lead {
+      font-size: 1.1em;
+      line-height: 1.65;
+      color: #bdb7b0;
+      margin: 0 0 2.2em 0;
+      width: 80%;
+    }
+
+    /* КНОПКИ */
+    .actions {
+      margin-top: 0.5em;
+    }
+
+    .btn-main {
+      display: inline-block;
+      background-color: #d6a468;
+      background-image: -webkit-linear-gradient(top, #e0b176, #c69254);
+      background-image: linear-gradient(to bottom, #e0b176, #c69254);
+      color: #181614;
+      font-weight: bold;
+      font-size: 0.95em;
+      padding: 0.9em 1.9em;
+      border-radius: 0.25em;
+      margin-right: 1%;
+      margin-bottom: 0.6em;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-main:hover {
+      background-image: -webkit-linear-gradient(top, #e8bc84, #d19d5e);
+      background-image: linear-gradient(to bottom, #e8bc84, #d19d5e);
+      text-decoration: none;
+    }
+
+    .btn-ghost {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.03);
+      color: #e7e5e4;
+      border: 1px solid #44403c;
+      font-size: 0.95em;
+      padding: 0.85em 1.7em;
+      border-radius: 0.25em;
+      margin-right: 1%;
+      margin-bottom: 0.6em;
+    }
+
+    .btn-ghost:hover {
+      border-color: #d6a468;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    /* РАЗДЕЛЫ */
+    .section {
+      border-top: 1px solid #2e2b27;
+      padding-top: 2.8em;
+      margin-bottom: 3.8em;
+    }
+
+    .sec-label {
+      display: block;
+      font-family: "GOST Local", Consolas, "Lucida Console", "Courier New", monospace;
+      font-size: 0.95em;
+      color: #d6a468;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.5em;
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.65em;
+      font-weight: normal;
+      color: #fafaf9;
+      margin: 0 0 0.5em 0;
+    }
+
+    .sec-intro {
+      color: #a8a29e;
+      font-size: 0.98em;
+      margin: 0 0 2.2em 0;
+      width: 78%;
+    }
+
+    /* РЕЗИНОВАЯ ГАЛЕРЕЯ (2 КОЛОНКИ В ПРОЦЕНТАХ) */
+    .gallery {
+      font-size: 0;
+      margin: 0 -1%;
+    }
+
+    .card {
+      display: inline-block;
+      vertical-align: top;
+      width: 48%;
+      margin: 0 1% 2.2em 1%;
+      background-color: #1f1d1a;
+      border: 1px solid #322f2a;
+      border-radius: 0.35em;
+      padding: 1.2em;
+      font-size: 1rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-img-wrap {
+      display: block;
+      background-color: #121110;
+      border: 1px solid #2a2723;
+      border-radius: 0.25em;
+      overflow: hidden;
+      margin-bottom: 1em;
+    }
+
+    .card-img-wrap:hover {
+      border-color: #d6a468;
+    }
+
+    .card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .card-title {
+      display: block;
+      color: #fafaf9;
+      font-weight: bold;
+      font-size: 1.05em;
+      margin-bottom: 0.35em;
+    }
+
+    .card-desc {
+      display: block;
+      color: #a8a29e;
+      font-size: 0.92em;
+      line-height: 1.5;
+    }
+
+    /* РЕЗИНОВАЯ СЕТКА ВИДЕО (2 КОЛОНКИ В ПРОЦЕНТАХ) */
+    .video-grid {
+      font-size: 0;
+      margin: 0 -1%;
+    }
+
+    .video-block {
+      display: inline-block;
+      vertical-align: top;
+      width: 48%;
+      margin: 0 1% 1.8em 1%;
+      background-color: #1f1d1a;
+      border: 1px solid #322f2a;
+      border-radius: 0.35em;
+      padding: 1.2em;
+      font-size: 1rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background-color: #000000;
+      border: 1px solid #2a2723;
+      border-radius: 0.25em;
+      margin-bottom: 0.8em;
+    }
+
+    .video-meta {
+      font-size: 0.92em;
+      color: #a8a29e;
+      line-height: 1.45;
+    }
+
+    .video-meta strong {
+      color: #fafaf9;
+    }
+
+    /* РЕЗИНОВЫЕ ПЛАШКИ УСЛОВИЙ (3 КОЛОНКИ В ПРОЦЕНТАХ) */
+    .rules {
+      font-size: 0;
+      margin: 0 -1%;
+    }
+
+    .rule-item {
+      display: inline-block;
+      vertical-align: top;
+      width: 31.33%;
+      margin: 0 1% 1.5em 1%;
+      background-color: #1f1d1a;
+      border: 1px solid #322f2a;
+      border-top: 2px solid #d6a468;
+      border-radius: 0.35em;
+      padding: 1.6em;
+      font-size: 1rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .rule-num {
+      display: block;
+      font-family: "GOST Local", Consolas, "Lucida Console", "Courier New", monospace;
+      font-size: 0.95em;
+      color: #d6a468;
+      margin-bottom: 0.5em;
+    }
+
+    .rule-item strong {
+      display: block;
+      color: #fafaf9;
+      font-size: 1.05em;
+      margin-bottom: 0.5em;
+    }
+
+    .rule-item p {
+      margin: 0;
+      color: #a8a29e;
+      font-size: 0.92em;
+      line-height: 1.55;
+    }
+
+    /* ПОДВАЛ / КОНТАКТЫ */
+    .footer-card {
+      background-color: #1f1d1a;
+      border: 1px solid #35312c;
+      border-radius: 0.35em;
+      padding: 2.5em 3em;
+      margin-top: 1em;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .footer-card h2 {
+      margin-bottom: 0.5em;
+    }
+
+    .footer-card p {
+      color: #bdb7b0;
+      margin: 0 0 1.8em 0;
+      font-size: 1em;
+      width: 82%;
+    }
+
+    .copyright {
+      margin-top: 2.8em;
+      font-family: "GOST Local", Consolas, "Lucida Console", "Courier New", monospace;
+      font-size: 0.9em;
+      color: #78716c;
+    }
+
+    /* АДАПТАЦИЯ ПОД УЗКИЕ ЭКРАНЫ */
+    @media screen and (max-width: 48em) {
+      .wrapper {
+        width: 92%;
+        padding: 1.8em 0 3em 0;
+      }
+      .topbar-left, .topbar-right {
+        float: none;
+        display: block;
+        margin-bottom: 0.3em;
+      }
+      .hero-card {
+        padding: 1.8em 1.4em;
+      }
+      h1, .lead, .sec-intro, .footer-card p {
+        width: 100%;
+      }
+      h1 {
+        font-size: 1.55em;
+      }
+      .gallery, .video-grid, .rules {
+        margin: 0;
+      }
+      .card, .video-block, .rule-item {
+        display: block;
+        width: 100%;
+        margin: 0 0 1.8em 0;
+      }
+      .btn-main, .btn-ghost {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin-right: 0;
+      }
+      .footer-card {
+        padding: 1.8em 1.4em;
+      }
+    }
+  .footer-left {                float: none;
+                display: block;
+}
+.footer-right {                float: none;
+                display: block;
+}
+.logo {            float: left;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 26px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: #F4F2EE;
+}
+.logo {                font-size: 22px;
+                letter-spacing: 4px;
+}
+.logo {                float: none;
+                display: block;
+}
+.phone {                float: none;
+                display: block;
+}
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+    <div class="topbar">
+      <div class="logo">ARHIONA</div>
+      <span class="topbar-left">Нестандартная мебель, МАФ &amp; Инжиниринг ЧПУ</span>
+      <span class="topbar-right">Санкт-Петербург</span>
+    </div>
+
+    <!-- ГЛАВНЫЙ БЛОК -->
+    <div class="hero-card">
+      <h1>Проектирование креативных объектов. Разработка архитектурной концепции. Дизайн среды. Беседки, фонтаны, арки, детские площадки, малые архитектурные формы. Авторский надзор.</h1>
+      <p class="lead">Сложные объекты из дерева, металла, стекла и композитных материалов. От эскиза до безупречного готового изделия: разработка узлов, векторные развертки для станков и жесткий контроль качества на производствах СПб. Создание жилой среды и предметного дизайна</p>
+      
+      <div class="actions">
+        <a href="https://t.me/ваш_ник" class="btn-main">Обсудить задачу в Telegram</a>
+        <a href="#cases" class="btn-ghost">Смотреть объекты и ЧПУ</a>
+      </div>
+    </div>
+
+    <!-- ПОРТФОЛИО -->
+    <div class="section" id="cases">
+      <span class="sec-label">01 / Реализация и авторские проекты</span>
+      <h2>Экспонат выставки декоративно-прикладного искусства Союза художников</h2>
+      <p class="sec-intro">Клик по любому изображению открывает оригинал в полном разрешении для просмотра пластики, пропорций и сопряжений.</p>
+	
+      
+      <div class="gallery">
+        <div class="card">
+          <a href="chair.jpg" target="_blank" class="card-img-wrap">
+            <img src="img/chair_leaf0.jpg" alt="Авторский стул — выставка ДПИ Союза художников">
+          </a>
+          <span class="card-title">Авторский стул (выставка ДПИ Союза художников)</span>
+          <span class="card-desc">Автор идеи и координатор реализации. Разработка пластики, конструктива и авторский надзор за доводкой в столярном цеху.</span>
+        </div>
+     </div>
+        
+        
+        <!-- Gallery block 2-->
+        
+             <div class="gallery">
+        <div class="card">
+          <a href="chair.jpg" target="_blank" class="card-img-wrap">
+            <img src="img/chair_leaf0.jpg" alt="Авторский стул — выставка ДПИ Союза художников">
+          </a>
+          <span class="card-title">Стул &quot;Лист&quot;</span>
+          <span class="card-desc">Материал: березовая фанера  обработанная льняным маслом + внутренние элементы из  стали</span>
+        </div>
+        	</div>
+        
+        <!-- Gallery block 2 end -->
+        
+        <!-- Gallery block 3 -->
+        
+             <div class="gallery">
+        <div class="card">
+          <a href="chair.jpg" target="_blank" class="card-img-wrap">
+            <img src="img/chair_leaf3.jpg" alt="Авторский стул — выставка ДПИ Союза художников">
+          </a>
+          <span class="card-title">Объект как декоративно-прикладное искусство</span>
+          <span class="card-desc">Технологический процесс: авторские эскизы -&gt; 3D модель -&gt; ЧПУ фрезер  -&gt; ручная сборка2
+          </span></div>
+          	</div>
+        
+        <!-- Gallery block 3 end -->
+        
+        <!-- Gallery block 4 -->
+        
+             <div class="gallery">
+        <div class="card">
+          <a href="chair.jpg" target="_blank" class="card-img-wrap">
+            <img src="img/nautilus_shelf1.jpg" alt="Авторский стул — выставка ДПИ Союза художников">
+          </a>
+          <span class="card-title">Объект как декоративно-прикладное искусство</span>
+          <span class="card-desc">Технологический процесс: авторские эскизы -&gt; 3D модель -&gt; ЧПУ фрезер  -&gt; ручная сборка1
+          </span></div>
+          	</div>
+        
+        <!-- Gallery block 4 end -->
+       
+        
+        <!-- TEST  ========================================== -->
+        
+             <!-- Gallery block 4 -->
+        
+              <div class="gallery">
+        <div class="card">
+          <a href="chair.jpg" target="_blank" class="card-img-wrap">
+            <img src="img/nautilus_shelf1.jpg" alt="Авторский стул — выставка ДПИ Союза художников">
+          </a>
+          <span class="card-title">Объект как декоративно-прикладное искусство</span>
+          <span class="card-desc">Технологический процесс: авторские эскизы -&gt; 3D модель -&gt; ЧПУ фрезер  -&gt; ручная сборка3
+          </span></div>
+          		</div>
+        
+        <!-- Gallery block 4 end -->
+        <!-- Gallery block 6 START 
+
+        <div class="card">
+          <a href="rotonda.jpg" target="_blank" class="card-img-wrap">
+            <img src="img/стол-рыбы/image0.jpeg" alt="Малая архитектурная форма — семигранная ротонда">
+          </a>
+          <span class="card-title">МАФ: сборно-разборная семигранная ротонда</span>
+          <span class="card-desc">Проектирование неортогонального каркаса, сварного стального конька и композитных балок под резку на ЧПУ.</span>
+        </div>
+
+    6 start -->
+ 	<div class="gallery">
+        <div class="card">
+          <a href="render.jpg" target="_blank" class="card-img-wrap">
+            <img src="img/chair_leaf0.jpg" alt="Рендеры авторской мебели">
+          </a>
+          <span class="card-title">Авторская мебель и интеграция света</span>
+          <span class="card-desc">Проектирование единичных акцентных предметов: точные пропорции, скрытый крепеж и продуманные узлы коммутации.</span>
+        </div>
+    </div>
+        
+        <!-- Gallery block 6 start -->   
+        
+        <!-- Gallery block 6 start -->
+ 	<div class="gallery">
+        <div class="card">
+          <a href="render.jpg" target="_blank" class="card-img-wrap">
+            <img src="img/chair_leaf0.jpg" alt="Рендеры авторской мебели">
+          </a>
+          <span class="card-title">Авторская мебель и интеграция света</span>
+          <span class="card-desc">Проектирование единичных акцентных предметов: точные пропорции, скрытый крепеж и продуманные узлы коммутации.</span>
+        </div>
+       </div>     
+        <!-- Gallery block 6 start -->
+
+        <div class="card">
+          <a href="cafe.jpg" target="_blank" class="card-img-wrap">
+            <img src="cafe.jpg" alt="Реализованное коммерческое кафе">
+          </a>
+          <span class="card-title">Коммерческое кафе (полный цикл)</span>
+          <span class="card-desc">Продюсирование и контроль изготовления нестандартной мебели, металлокаркасов и интерьерного освещения.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ВИДЕО ПРОИЗВОДСТВА -->
+    <div class="section">
+      <span class="sec-label">02 / Производственный надзор</span>
+      <h2>ЧПУ, лазерная резка и сухая сборка</h2>
+      <p class="sec-intro">Личный технический контроль ключевых этапов на производствах СПб: проверка геометрии и допусков до финишной отделки.</p>
+
+      <div class="video-grid">
+        <div class="video-block">
+          <video controls preload="metadata" poster="img/tmp3.jpg">
+            <source src="vid/cnc1.mp4" type="video/mp4">
+            Ваш браузер не поддерживает встроенное видео. <a href="cnc.mp4">Скачать MP4</a>.
+          </video>
+          <div class="video-meta"><strong>Фрезеровка на станке с ЧПУ.</strong> Раскрой деталей по подготовленным векторным чертежам.</div>
+        </div>
+
+        <div class="video-block">
+          <video controls preload="metadata" poster="preview2.jpg">
+            <source src="assembly.mp4" type="video/mp4">
+            Ваш браузер не поддерживает встроенное видео. <a href="assembly.mp4">Скачать MP4</a>.
+          </video>
+          <div class="video-meta"><strong>Контрольная сборка на стапеле.</strong> Приемка геометрии и качества стыков перед покраской.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- УСЛОВИЯ РАБОТЫ -->
+    <div class="section">
+      <span class="sec-label">03 / Регламент взаимодействия</span>
+      <h2>Как строится работа со студиями и архитекторами</h2>
+
+      <div class="rules">
+        <div class="rule-item">
+          <span class="rule-num">ЭТАП 01</span>
+          <strong>Оценка за 30 минут</strong>
+          <p>Бесплатно оценю технологичность вашего эскиза и дам предварительную вилку бюджета реализации.</p>
+        </div>
+
+        <div class="rule-item">
+          <span class="rule-num">ЭТАП 02</span>
+          <strong>Инжиниринг по авансу</strong>
+          <p>Разработка конструктива, чертежей под ЧПУ/лазер и точной сметы — после предоплаты (идет в зачет заказа).</p>
+        </div>
+
+        <div class="rule-item">
+          <span class="rule-num">ЭТАП 03</span>
+          <strong>Авторский надзор в цеху</strong>
+          <p>Контроль критических точек производства с фотофиксацией допусков до отправки изделия на объект.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- КОНТАКТЫ -->
+    <div class="footer-card">
+      <h2>Есть сложный эскиз, мебель или МАФ?</h2>
+      <p>Пришлите визуализацию или набросок в Telegram. Работаю по Санкт-Петербургу (без выездов в дальнюю Ленобласть). Договор, НПД или безналичный расчет.</p>
+      
+      <div class="actions">
+        <a href="https://t.me/ваш_ник" class="btn-main">Написать в Telegram</a>
+        <a href="tel:+79990000000" class="btn-ghost">+7 (999) 000-00-00</a>
+        <a href="mailto:mail@example.com" class="btn-ghost">mail@example.com</a>
+      </div>
+    </div>
+
+    <div class="copyright">
+      &copy; 2026 Нестандартная мебель, МАФ и авторский надзор / Санкт-Петербург
+    </div>
+
+
+
+</body>
+</html>
